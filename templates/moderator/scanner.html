@@ -1,0 +1,40 @@
+<script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+<div id="reader" width="600px" height="600px"></div>
+<form id="form_qrcode_data" method="post" action="{% url 'sua_view_django' %}">
+    {% csrf_token %}
+    <input type="hidden" name="qrcode_data" id="id_qrcode_data">
+    <!-- Opcional: botão de submit se não quiser submeter automaticamente -->
+    <!-- <input type="submit" value="Submit"> -->
+</form>
+
+<script>
+    function onScanSuccess(decodedText, decodedResult) {
+        // Quando o código é decodificado com sucesso
+        console.log(`Code matched = ${decodedText}`, decodedResult);
+        // Preenche o campo oculto do formulário com o dado
+        document.getElementById('id_qrcode_data').value = decodedText;
+        // Submete o formulário automaticamente para o backend Django
+        document.getElementById('form_qrcode_data').submit();
+        // Para parar de escanear após o primeiro sucesso:
+        html5QrcodeScanner.clear(); 
+    }
+
+    function onScanFailure(error) {
+        // Lida com falhas de scan (geralmente ignorado para manter a varredura contínua)
+        // console.warn(`Code scan error = ${error}`);
+    }
+
+    let html5QrcodeScanner = new Html5QrcodeScanner(
+        "reader", // O ID do elemento div onde o scanner será renderizado
+        { fps: 10, qrbox: {width: 250, height: 250} },
+        /* verbose= */ false
+    );
+    html5QrcodeScanner.render(onScanSuccess, onScanFailure);
+</script>
+
+<!-- qrcode-reader core CSS file -->
+<link rel="stylesheet" href="css/qrcode-reader.min.css">
+<!-- jQuery -->
+<script src="//ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+<!-- qrcode-reader core JS file -->
+<script src="js/qrcode-reader.min.js"></script>

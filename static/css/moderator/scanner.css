@@ -1,0 +1,177 @@
+/* 
+   QR Code Scanner Professional CSS 2026
+   Foco: Experiência Mobile, Feedback Visual e Performance
+*/
+
+:root {
+    --scan-primary: #3b82f6;
+    /* Azul Moderno */
+    --scan-success: #22c55e;
+    /* Verde Sucesso */
+    --scan-error: #ef4444;
+    /* Vermelho Erro */
+    --scan-overlay: rgba(0, 0, 0, 0.7);
+    --scan-glass: rgba(255, 255, 255, 0.1);
+    --radius-main: 20px;
+    --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Container de Centralização */
+.scanner-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    font-family: var(--font-main);
+}
+
+/* Moldura Principal do Scanner */
+.scanner-container {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 1 / 1;
+    background-color: #000;
+    border-radius: var(--radius-main);
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    border: 4px solid #1e293b;
+}
+
+/* O elemento de vídeo injetado pela biblioteca (Html5-qrcode) */
+#reader {
+    width: 100% !important;
+    height: 100% !important;
+    border: none !important;
+}
+
+/* Ajuste fino nas tags internas da biblioteca html5-qrcode */
+#reader video {
+    object-fit: cover !important;
+}
+
+/* Máscara de Foco (Overlay) */
+.scanner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* O "Alvo" Central */
+.scanner-focus-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 260px;
+    height: 260px;
+    /* Efeito de escurecimento ao redor do alvo */
+    box-shadow: 0 0 0 1000px var(--scan-overlay);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 24px;
+}
+
+/* Cantos estilizados para dar aspecto de tecnologia */
+.scanner-focus-box::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border: 4px solid var(--scan-primary);
+    border-radius: 28px;
+    clip-path: polygon(0 0, 25% 0, 25% 10%, 0 10%, 0 25%, 10% 25%, 10% 0,
+            75% 0, 75% 10%, 100% 10%, 100% 0, 100% 25%, 90% 25%, 90% 0,
+            100% 75%, 100% 100%, 75% 100%, 75% 90%, 100% 90%, 100% 100%,
+            0 100%, 0 75%, 10% 75%, 10% 100%, 0 100%);
+    /* Desenha apenas os cantos */
+}
+
+/* Linha de Varredura Animada */
+.scanner-line {
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 80%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--scan-primary), transparent);
+    box-shadow: 0 0 15px var(--scan-primary);
+    animation: scan-move 2.5s infinite ease-in-out;
+    z-index: 3;
+}
+
+@keyframes scan-move {
+
+    0%,
+    100% {
+        top: 10%;
+        opacity: 0.2;
+    }
+
+    50% {
+        top: 90%;
+        opacity: 1;
+    }
+}
+
+/* Painel de Controles */
+.scanner-actions {
+    margin-top: 25px;
+    display: flex;
+    gap: 12px;
+}
+
+.btn-scan {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: var(--scan-primary);
+    color: white;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.btn-scan:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+.btn-scan:active {
+    transform: translateY(0);
+}
+
+.btn-stop {
+    background: #334155;
+}
+
+/* Mensagens de Feedback */
+.scan-result-toast {
+    margin-top: 15px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    display: none;
+    /* Ativar via JS */
+    animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
